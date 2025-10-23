@@ -25,8 +25,9 @@ class STIXPatternErrorListener(ErrorListener):
         self.err_strings = []
 
     def syntaxError(self, recognizer, offendingSymbol, line, column, msg, e):
-        self.err_strings.append("FAIL: Error found at line %d:%d. %s" %
-                                (line, column, msg))
+        """TODO: Implement this function"""
+        error_msg = "FAIL: Error found at line {}:{}. {}".format(line, column, msg)
+        self.err_strings.append(error_msg)
 
 
 def run_validator(pattern):
