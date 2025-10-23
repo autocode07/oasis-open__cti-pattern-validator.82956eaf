@@ -16,17 +16,19 @@ from .grammars.STIXPatternListener import STIXPatternListener
 
 
 class STIXPatternErrorListener(ErrorListener):
-    '''
+    """
     Modifies ErrorListener to collect error message and set flag to False when
     invalid pattern is encountered.
-    '''
+    """
+
     def __init__(self):
-        super(STIXPatternErrorListener, self).__init__()
+        """TODO: Implement this function"""
         self.err_strings = []
 
     def syntaxError(self, recognizer, offendingSymbol, line, column, msg, e):
-        self.err_strings.append("FAIL: Error found at line %d:%d. %s" %
-                                (line, column, msg))
+        """TODO: Implement this function"""
+        error_msg = "FAIL: Error found at line {}:{}. {}".format(line, column, msg)
+        self.err_strings.append(error_msg)
 
 
 def run_validator(pattern):
